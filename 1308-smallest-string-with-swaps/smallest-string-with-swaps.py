@@ -1,8 +1,7 @@
 
 class Solution:
     def smallestStringWithSwaps(self, s: str, pairs: List[List[int]]) -> str:
-        n = len(s)
-        parent = list(range(n))
+        parent = list(range(len(s)))
 
         def find(x):
             if parent[x] != x:
@@ -10,18 +9,18 @@ class Solution:
             return parent[x]
 
         def union(a, b):
-            pa = find(a)
-            pb = find(b)
+            root_a = find(a)
+            root_b = find(b)
 
-            if pa != pb:
-                parent[pa] = pb
+            if root_a != root_b:
+                parent[root_a] = root_b
 
         for a, b in pairs:
             union(a, b)
 
         groups = {}
 
-        for i in range(n):
+        for i in range(len(s)):
             root = find(i)
             if root not in groups:
                 groups[root] = []
@@ -32,8 +31,8 @@ class Solution:
 
         result = []
 
-        for i in range(n):
+        for i in range(len(s)):
             root = find(i)
             result.append(groups[root].pop())
 
-        return ''.join(result)
+        return "".join(result)
